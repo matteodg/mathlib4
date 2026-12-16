@@ -4079,6 +4079,9 @@ Q15830473:
 
 Q15844093:
   title: Van Schooten's theorem
+  decl: EuclideanGeometry.dist_eq_add_dist_of_cospherical_of_dist_eq
+  authors: Matteo Di Giovinazzo
+  date: 2026
 
 Q15859323:
   title: Anne's theorem
