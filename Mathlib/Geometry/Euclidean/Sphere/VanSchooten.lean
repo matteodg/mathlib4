@@ -21,6 +21,8 @@ the distance from `p` to `a` is the sum of the distances from `p` to `b` and to 
 
 * `dist_eq_add_dist_of_cospherical_of_dist_eq`: Van Schooten's theorem (Wiedijk 1000+,
   Q15844093).
+* `dist_eq_add_dist_of_cospherical_of_sbtw`: the same, with the crossing of the diagonals
+  stated using `Sbtw`.
 
 ## References
 
@@ -49,5 +51,14 @@ theorem dist_eq_add_dist_of_cospherical_of_dist_eq {a b c p x : P}
   rw [← hbc, ← hab, dist_comm p c] at hp
   refine mul_right_cancel₀ (dist_ne_zero.2 ha) ?_
   linear_combination -hp
+
+/-- **Van Schooten's theorem**, with the crossing of the diagonals `ap` and `bc` of the
+quadrilateral `abpc` at `x` expressed using strict betweenness. -/
+theorem dist_eq_add_dist_of_cospherical_of_sbtw {a b c p x : P}
+    (hab : dist a b = dist b c) (hbc : dist b c = dist c a) (ha : a ≠ b)
+    (h : Cospherical ({a, b, p, c} : Set P)) (hapx : Sbtw ℝ a x p) (hbxc : Sbtw ℝ b x c) :
+    dist a p = dist b p + dist c p :=
+  dist_eq_add_dist_of_cospherical_of_dist_eq hab hbc ha h hapx.angle₁₂₃_eq_pi
+    hbxc.angle₁₂₃_eq_pi
 
 end EuclideanGeometry
